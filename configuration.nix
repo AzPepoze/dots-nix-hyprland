@@ -6,15 +6,13 @@
     ./modules/system/boot.nix
     ./modules/system/services.nix
     ./modules/pkgs/core.nix
+    ./modules/hardware/gpu/selected.nix
   ];
 
   networking.hostName = "nixos";
   time.timeZone = "Asia/Bangkok";
   i18n.defaultLocale = "en_US.UTF-8";
 
-  hardware.graphics.enable = true;
-  services.xserver.videoDrivers = [ "amdgpu" ];
-  
   services.pipewire = {
     enable = true;
     alsa.enable = true;

@@ -15,6 +15,26 @@ fi
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 cd "$SCRIPT_DIR"
 
+# GPU Selection
+echo "Select your GPU:"
+echo "1) AMD"
+echo "2) Intel"
+read -p "Enter choice [1-2]: " gpu_choice
+
+case $gpu_choice in
+    1)
+        cp modules/hardware/gpu/amd.nix modules/hardware/gpu/selected.nix
+        echo "Selected AMD GPU."
+        ;;
+    2)
+        cp modules/hardware/gpu/intel.nix modules/hardware/gpu/selected.nix
+        echo "Selected Intel GPU."
+        ;;
+    *)
+        echo "Invalid choice, keeping current selection."
+        ;;
+esac
+
 echo "Applying configuration from $SCRIPT_DIR..."
 
 # Check if nh is installed
