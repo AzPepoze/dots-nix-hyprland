@@ -7,7 +7,7 @@
     ./modules/pkgs/dev-tools.nix
     ./modules/home/shell.nix
     ./modules/home/theming.nix
-    ./modules/home/nix.nix
+    ./modules/utils/nix.nix
   ];
 
   home.stateVersion = "26.05";
