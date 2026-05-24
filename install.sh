@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+
+# Exit on error
+set -e
+
+echo "Starting NixOS Configuration Install/Update..."
+
+# Check if running on NixOS
+if [ ! -f /etc/NIXOS ]; then
+    echo "Error: This script is intended to be run on NixOS."
+    exit 1
+fi
+
+# Get the directory where the script is located
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+cd "$SCRIPT_DIR"
+
+echo "Applying configuration from $SCRIPT_DIR..."
+
+# Check if nh is installed
+if ! command -v nh &> /dev/null; then
+    echo "nh not found, using nixos-rebuild..."
+    sudo nixos-rebuild switch --flake .#nixos
+else
+    echo "Using nh to switch configuration..."
+    nh os switch .
+fi
+
+# Reload UI if in Hyprland
+if [ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]; then
+    echo "Reloading Hyprland UI..."
+    
+    # Patch the color script if needed
+    target="$HOME/.config/quickshell/ii/scripts/colors/generate_colors_material.py"
+    if [ -f "$target" ]; then
+        if ! grep -q "material_colors.get('primary_paletteKeyColor'" "$target"; then
+            echo "Patching color generation script..."
+            sed -i "s/material_colors\['primary_paletteKeyColor'\]/material_colors.get('primary_paletteKeyColor', material_colors.get('primaryPaletteKeyColor'))/g" "$target"
+        fi
+    fi
+
+    # Force reload UI
+    pkill -9 -f ".qs-wrapped" || true
+    pkill -9 -f "quickshell" || true
+    pkill -9 -f "qs -c" || true
+    
+    hyprctl reload || true
+    
+    # Restart QuickShell
+    export qsConfig=ii
+    nohup qs -c ii >/dev/null 2>&1 &
+    
+    echo "UI Reloaded!"
+fi
+
+echo "Done! Your NixOS system is up to date."
