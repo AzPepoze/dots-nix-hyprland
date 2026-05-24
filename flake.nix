@@ -20,32 +20,33 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, home-manager, illogical-flake, zen-browser, ... }: {
+  outputs = inputs@{ self, nixpkgs, home-manager, illogical-flake, ... }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
-        # remove foot
-        ({ pkgs, ... }: {
+        ./configuration.nix
+        home-manager.nixosModules.home-manager
+        {
+          home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            backupFileExtension = "backup";
+            extraSpecialArgs = { inherit inputs; };
+            users.azpepoze = {
+              imports = [ 
+                illogical-flake.homeManagerModules.default 
+                ./home.nix
+              ];
+            };
+          };
+
+          # Global NixOS Overlays
           nixpkgs.overlays = [
             (final: prev: {
               swww = prev.awww;
               foot = prev.runCommand "foot-dummy" {} "mkdir -p $out";
             })
           ];
-        })
-        ./configuration.nix
-        home-manager.nixosModules.home-manager
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.backupFileExtension = "backup";
-          home-manager.extraSpecialArgs = { inherit inputs; };
-          home-manager.users.azpepoze = {
-            imports = [ 
-              illogical-flake.homeManagerModules.default 
-              ./home.nix
-            ];
-          };
         }
       ];
     };
