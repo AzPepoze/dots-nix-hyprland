@@ -1,7 +1,7 @@
 { pkgs, lib, ... }: {
   home.sessionVariables = {
-    QT_QPA_PLATFORMTHEME = "kde";
-    XDG_CURRENT_DESKTOP = "Hyprland:KDE";
+    QT_QPA_PLATFORMTHEME = lib.mkForce "kde";
+    XDG_CURRENT_DESKTOP = lib.mkForce "Hyprland:KDE";
   };
 
   dconf.settings = {

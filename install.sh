@@ -73,6 +73,8 @@ if [ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]; then
     
     # Restart QuickShell
     export qsConfig=ii
+    # Fix XDG_DATA_DIRS for Quickshell
+    export XDG_DATA_DIRS="$HOME/.local/share:$HOME/.nix-profile/share:/etc/profiles/per-user/$USER/share:/run/current-system/sw/share:$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share"
     nohup qs -c ii >/dev/null 2>&1 &
     
     echo "UI Reloaded!"

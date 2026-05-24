@@ -6,5 +6,7 @@
     kdePackages.dolphin
     kdePackages.ark
     mission-center
+    ags
+    dart-sass
   ];
 }

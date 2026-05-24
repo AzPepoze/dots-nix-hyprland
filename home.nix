@@ -18,18 +18,23 @@
 
   xdg.configFile = {
     "hypr/custom".source = ./dotfiles/hypr/custom;
-    "kitty/kitty.conf".source = ./dotfiles/kitty/kitty.conf;
-    "fastfetch/config.jsonc".source = ./dotfiles/fastfetch/config.jsonc;
+  #  "fastfetch/config.jsonc".source = ./dotfiles/fastfetch/config.jsonc;
   };
 
   programs.illogical-impulse = {
     enable = true;
     dotfiles = {
       fish.enable = true;
-      kitty.enable = false;
+      kitty.enable = true;
       starship.enable = true;
     };
   };
+
+  # xdg.configFile."kitty/kitty.conf".text = 
+  #   let
+  #     addConfigPath = ./. + "/dotfiles/kitty/kitty<add>.conf";
+  #   in
+  #     lib.mkAfter (if builtins.pathExists addConfigPath then builtins.readFile addConfigPath else "");
 
   programs.foot.enable = false;
 }

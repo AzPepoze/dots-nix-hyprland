@@ -11,7 +11,7 @@
 
   networking.hostName = "nixos";
   time.timeZone = "Asia/Bangkok";
-  i18n.defaultLocale = "en_US.UTF-8";
+  i18n.defaultLocale = "th_TH.UTF-8";
 
   services.pipewire = {
     enable = true;
@@ -22,6 +22,7 @@
   };
 
   programs.hyprland.enable = true;
+  programs.fish.enable = true;
 
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
@@ -42,6 +43,8 @@
     rubik
     nerd-fonts.ubuntu
     nerd-fonts.jetbrains-mono
+    noto-fonts
+    noto-fonts-cjk-sans
   ];
 
   users.users.azpepoze = {
