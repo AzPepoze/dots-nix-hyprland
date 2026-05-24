@@ -19,7 +19,8 @@ cd "$SCRIPT_DIR"
 echo "Select your GPU:"
 echo "1) AMD"
 echo "2) Intel"
-read -p "Enter choice [1-2]: " gpu_choice
+echo "3) NVIDIA"
+read -p "Enter choice [1-3]: " gpu_choice
 
 case $gpu_choice in
     1)
@@ -29,6 +30,10 @@ case $gpu_choice in
     2)
         cp modules/hardware/gpu/intel.nix modules/hardware/gpu/selected.nix
         echo "Selected Intel GPU."
+        ;;
+    3)
+        cp modules/hardware/gpu/nvidia.nix modules/hardware/gpu/selected.nix
+        echo "Selected NVIDIA GPU."
         ;;
     *)
         echo "Invalid choice, keeping current selection."
